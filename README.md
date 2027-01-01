@@ -4,14 +4,16 @@
 
 # CoderCo Assignment 2 - Cloud Native Adventures (Production Grade EKS Cluster with Ingress and SSL) 🚀
 
-Your task is to create a production-grade Kubernetes (EKS) cluster on AWS, exposing applications securely with HTTPS. You’ll use key tools like Helm, NGINX Ingress Controller, cert-manager for managing SSL certificates, and externalDNS for syncing DNS records. Optionally, you may integrate ArgoCD for deployment automation.
+> **This is the older EKS brief.** New students should do [EKS v2](https://github.com/codercohq/eks-v2), which is now the main Kubernetes project. Already started this one? You can finish it, but use Traefik for ingress as described below.
+
+Your task is to create a production-grade Kubernetes (EKS) cluster on AWS, exposing applications securely with HTTPS. You’ll use key tools like Helm, Traefik (as the ingress controller), cert-manager for managing SSL certificates, and externalDNS for syncing DNS records. Optionally, you may integrate ArgoCD for deployment automation.
 
 ## Task/Assignment 📝
 
 - Create AWS Resources: Set up a VPC and an EKS cluster using infrastructure-as-code tools using Terraform. Ensure the cluster is ready for production with proper networking, security groups and correct node size configuration.
 
 - Deploy Key Helm Charts:
-  - Install NGINX Ingress Controller to manage ingress traffic.
+  - Install Traefik as the ingress controller to manage ingress traffic. Do not use ingress-nginx: it has been [retired](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/) and no longer gets security fixes.
   - Use cert-manager to automate SSL certificate issuance and renewal with Let’s Encrypt.
   - Set up externalDNS to automatically manage and update DNS records in Route53.
 
